@@ -4,6 +4,7 @@ import dev.kovaliv.services.DefaultUserValidation;
 import dev.kovaliv.services.UserValidation;
 import dev.kovaliv.view.AbstractRoute;
 import dev.kovaliv.view.Base;
+import dev.kovaliv.view.BasicPages;
 import dev.kovaliv.view.def.GetNav;
 import dev.kovaliv.view.def.Head;
 import dev.kovaliv.view.def.Nav;
@@ -13,6 +14,7 @@ import io.javalin.http.Context;
 import io.javalin.http.staticfiles.Location;
 import j2html.TagCreator;
 import j2html.tags.DomContent;
+import j2html.tags.specialized.HtmlTag;
 import j2html.tags.specialized.NavTag;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
@@ -30,8 +32,8 @@ public abstract class AbstractApp extends AbstractRoute {
         Head.addAdditionalTags(defaultHeadAdditionalTags());
         Base.Page.setUserValidation(userValidation);
         Javalin app = Javalin.create(conf -> conf.staticFiles.add("/static", Location.CLASSPATH))
-                .get("/error", AbstractApp::error)
-                .get("/success", AbstractApp::success)
+                .get("/error", ctx -> error(ctx, errorPage(ctx)))
+                .get("/success", ctx -> success(ctx, successPage(ctx)))
                 .get("/sitemap.xml", AbstractApp::sitemap)
                 .get("/sitemap-1.xml", ctx -> sitemap(ctx, 1))
                 .get("/sitemap-2.xml", ctx -> sitemap(ctx, 2))
@@ -48,6 +50,22 @@ public abstract class AbstractApp extends AbstractRoute {
                 return TagCreator.nav();
             }
         };
+    }
+
+    /**
+     * Page for /error. Override to render it in the app's own design;
+     * "title", "error", "back_path" and "back_text" are in the session attributes.
+     */
+    protected HtmlTag errorPage(Context ctx) {
+        return BasicPages.getError(ctx);
+    }
+
+    /**
+     * Page for /success. Override to render it in the app's own design;
+     * "title", "message", "description", "back_path" and "back_text" are in the session attributes.
+     */
+    protected HtmlTag successPage(Context ctx) {
+        return BasicPages.getSuccess(ctx);
     }
 
     protected List<DomContent> defaultHeadAdditionalTags() {

@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -127,7 +128,7 @@ public class Base {
         contents[0] = div(
                 div(
                         div(
-                                a("© Kovaliv 2025").withHref("https://kovaliv.dev")
+                                a("© Kovaliv " + Year.now()).withHref("https://kovaliv.dev")
                         ).withClass("footer-copy")
                 ).withClass("footer-text")
         ).withClass("container");
@@ -394,15 +395,10 @@ public class Base {
                                 .withAlt("SaveLife - Повернись живим!")
                                 .withStyle("width: 97px;height: 48px")
                         ).withHref("https://link.kovaliv.dev/savelife"),
-                        a(img()
-                                .withSrc("/img/dronopad.svg")
-                                .withAlt("Дронопад - Повернись живим!")
-                                .withStyle("max-width: 60%; max-height: 58px")
-                        ).withHref("https://link.kovaliv.dev/dronopad"),
-                        a(button("MONO Банка")
+                        a("Підтримати")
+                                .withHref("https://link.kovaliv.dev/savelife_donate")
                                 .withClasses("btn", "btn-mod", "btn-glass", "btn-round", "btn-medium")
                                 .withStyle("border: none")
-                        ).withHref("https://link.kovaliv.dev/mono_dronopad")
                 ).withClasses("d-flex", "justify-content-around", "align-items-center")
         ).withStyle("background-color: #9f87e3; text-align: center; width: 100%");
     }
