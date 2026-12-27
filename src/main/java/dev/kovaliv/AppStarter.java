@@ -76,5 +76,6 @@ public class AppStarter {
             sitemapService = new AbstractSitemapService.DefaultSitemapService();
         }
         sitemapService.createSitemap();
+        sitemapService.createRobotTxt();
     }
 }

@@ -35,14 +35,15 @@ public class BasicPages {
     }
 
     public static HtmlTag getError(Context ctx) {
-        String title = ctx.sessionAttribute("title");
+        String title = requireNonNullElse(ctx.sessionAttribute("title"), "Помилка");
         String error = ctx.sessionAttribute("error");
+        String message = error == null ? "Щось пішло не так" : "Помилка: " + error;
         String back_path = ctx.sessionAttribute("back_path");
         String back_text = ctx.sessionAttribute("back_text");
 
-        Base.Page page = new Base.Page(requireNonNullElse(title, "Помилка"), error, false, ctx);
+        Base.Page page = new Base.Page(title, requireNonNullElse(error, message), false, ctx);
         return Base.getPage(page,
-                new Base.BasicHeader(title, "Помилка: " + error, new BackButton(back_path, back_text)),
+                new Base.BasicHeader(title, message, new BackButton(back_path, back_text)),
                 ctx, pageSection());
     }
 

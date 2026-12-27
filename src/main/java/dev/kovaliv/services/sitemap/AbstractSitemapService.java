@@ -61,7 +61,12 @@ public abstract class AbstractSitemapService {
     }
 
     private void createRobotTxtFile() throws FileNotFoundException {
-        RobotsTxtGenerator robotsTxtGenerator = RobotsTxtGenerator.of(getenv("HOST_URI"));
+        String hostUri = getenv("HOST_URI");
+        if (hostUri == null || hostUri.isBlank()) {
+            return;
+        }
+
+        RobotsTxtGenerator robotsTxtGenerator = RobotsTxtGenerator.of(hostUri);
         robotsTxtGenerator.addSitemap(getSitemapFilename(0));
         robotsTxtGenerator.addRule(RobotsRule.builder().userAgentAll().allowAll().build());
         staticPathsRules().forEach(robotsTxtGenerator::addRule);
@@ -114,7 +119,7 @@ public abstract class AbstractSitemapService {
                     .build());
         }
 
-        for (int i = 0; i < sitemapGenerators.size() - 1; i++) {
+        for (int i = 0; i < sitemapGenerators.size(); i++) {
             sitemapGenerators.get(i).toFile(Paths.get(getSitemapFilename(i)));
         }
 

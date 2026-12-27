@@ -3,6 +3,7 @@ package dev.kovaliv.view;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.HttpStatus;
+import j2html.tags.specialized.HtmlTag;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.web.util.UriUtils;
 
@@ -37,7 +38,11 @@ public abstract class AbstractRoute implements Routing {
     }
 
     protected static void success(Context ctx) {
-        ctx.html(getHtml(getSuccess(ctx)));
+        success(ctx, getSuccess(ctx));
+    }
+
+    protected static void success(Context ctx, HtmlTag page) {
+        ctx.html(getHtml(page));
         ctx.sessionAttribute("title", null);
         ctx.sessionAttribute("message", null);
         ctx.sessionAttribute("description", null);
@@ -67,7 +72,11 @@ public abstract class AbstractRoute implements Routing {
     }
 
     protected static void error(Context ctx) {
-        ctx.html(getHtml(getError(ctx)));
+        error(ctx, getError(ctx));
+    }
+
+    protected static void error(Context ctx, HtmlTag page) {
+        ctx.html(getHtml(page));
         ctx.sessionAttribute("title", null);
         ctx.sessionAttribute("error", null);
         ctx.sessionAttribute("back_path", null);
